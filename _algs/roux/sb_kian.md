@@ -35,4 +35,4 @@ filters:
       key: alg_rank_kian
 ---
 
-from [Kian Mansour](https://sites.google.com/view/kianroux/second-block)
+corner `RFD` and edge `RF` from [Kian Mansour](https://sites.google.com/view/kianroux/second-block)
