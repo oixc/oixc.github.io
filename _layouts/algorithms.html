@@ -44,8 +44,8 @@ layout: default
 </article>
 
 <div id="algContainer" data-view="normal">
-  {% for dataset_name in page.datasets] %} {% for alg in
-  site.data.algorithms[dataset_name] %}
+  {% for dataset_name in page.datasets] %} {% for alg in site.data[dataset_name]
+  %}
   <article
     data-alg_dataset_name="{{ dataset_name }}"
     {%
