@@ -16,5 +16,5 @@ filters:
       key: orient_or_permute
 ---
 
-* permute last layer corners, then permute
+* orient last layer corners, then permute
 * algs from [cubingapp.com](https://cubingapp.com/algorithms/2-Look-CMLL/)
