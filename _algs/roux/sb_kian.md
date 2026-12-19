@@ -1,6 +1,7 @@
 ---
 title: Roux
 description: Second Block (Kian)
+active: false
 datasets: [roux_sb_kian]
 dataset_columns: [name,alg,corner_RFD,edge_RF,description,corner_layer,edge_layer,group,alternatives,move_count,alg_rank_kian]
 sorts:

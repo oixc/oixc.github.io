@@ -1,6 +1,7 @@
 ---
 title: Roux
 description: Last Six Edges (Orientation)
+active: false
 datasets: [roux_lseo]
 dataset_columns: [name,alg,bad_edges,looks]
 filters:

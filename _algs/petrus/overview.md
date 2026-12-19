@@ -1,6 +1,7 @@
 ---
 title: Petrus
 description: Last Layer
+active: true
 layout: algorithms
 datasets: [petrus]
 dataset_columns: [name, petrus_step]

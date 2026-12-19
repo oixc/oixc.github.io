@@ -1,6 +1,7 @@
 ---
 title: Roux
 description: Second Block Front Slot
+active: true
 datasets: [roux_second_block_front_slot]
 dataset_columns: [name, alg, stickering, corner_RDF, edge_RF, generator, corner_position, edge_position, description, corner_layer, edge_layer, corner_group, edge_group, move_count, alternative_alg, corner_orientation_clockwise_twist, edge_orientation_twist, corner_D_sticker
 ]
