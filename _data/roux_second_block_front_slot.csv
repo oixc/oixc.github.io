@@ -39,5 +39,5 @@ DFR-RF,R U' R' U2 M U' r U' r',SecondBlock,DFR,RF,U R r M,RDF,RF,,D,E,D F,E orie
 DFR-FR,R U' R' M2 U r U' r' ,SecondBlock,DFR,FR,U R r M,RDF,RF,,D,E,D F,E flipped,8,,1,1,F
 RDF-RU,U' r U' M U r',SecondBlock,RDF,RU,U r M,RDF,RU,,D,U,D D,U oriented,7,,0,0,D
 RDF-UF,U R U' M' U R',SecondBlock,RDF,UF,U R M,RDF,UF,,D,U,D D,U flipped,6,,0,1,D
-RDF-RF,,SecondBlock,RDF,RF,,RDF,RF,,D,E,D D,E oriented,0,,0,0,D
+RDF-RF,,SecondBlock,RDF,RF,,RDF,RF,solved,D,E,D D,E oriented,0,,0,0,D
 RDF-FR,r U’ M2 U2 M’ U’ r’,SecondBlock,RDF,FR,U r M,RDF,RF,,D,E,D D,E flipped,7,,0,1,D
