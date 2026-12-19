@@ -25,7 +25,7 @@ filters:
     - name: name
       key: name
     - name: corner
-      key: corner_rfd
+      key: corner_rdf
     - name: edge
       key: edge_rf
     - name: corner_layer
