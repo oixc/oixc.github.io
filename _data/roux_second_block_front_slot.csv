@@ -1,0 +1,43 @@
+name,alg,stickering,corner_RDF,edge_RF,generator,corner_position,edge_position,description,corner_layer,edge_layer,corner_group,edge_group,move_count,alternative_alg,corner_orientation_clockwise_twist,edge_orientation_twist,corner_D_sticker
+FUR-BU,U R U2 R' U R U' R',SecondBlock,FUR,BU,U R,RUF,UB,,U,U,U U,U oriented,8,,0,0,U
+FUR-FU,r U2 r' U' M' r U r',SecondBlock,FUR,FU,U r M,RUF,UF,,U,U,U U,U oriented,8,,0,0,U
+FUR-LU,R U' R' U2 R U R',SecondBlock,FUR,LU,U R,RUF,LU,,U,U,U U,U oriented,7,,0,0,U
+FUR-RU,R U2 R' U' R U R',SecondBlock,FUR,RU,U R,RUF,RU,,U,U,U U,U oriented,7,,0,0,U
+FUR-UB,r U' r' U2 r U r',SecondBlock,FUR,UB,U r,RUF,UB,,U,U,U U,U flipped,7,,0,1,U
+FUR-UF,M' U R U2 R' U R U' R',SecondBlock,FUR,UF,U R M,RUF,UF,M’ into FUR-BU,U,U,U U,U flipped,9,,0,1,U
+FUR-UL,r U' r' U2 M' r U r',SecondBlock,FUR,UL,U r M,RUF,LU,,U,U,U U,U flipped,8,,0,1,U
+FUR-UR,U r U2 r' U r U' r',SecondBlock,FUR,UR,U r,RUF,RU,,U,U,U U,U flipped,8,,0,1,U
+FUR-RF,U2 r U r' U r U' r',SecondBlock,FUR,RF,U r,RUF,RF,,U,E,U U,E oriented,8,(R U R' U')3,0,0,U
+FUR-FR,r U2 r' U' r U r',SecondBlock,FUR,FR,U r,RUF,RF,,U,E,U U,E flipped,7,,0,1,U
+URF-BU,R U R',SecondBlock,URF,BU,U R,RUF,UB,,U,U,U R,U oriented,3,,1,0,R
+URF-FU,r M2 U2 M' U' r',SecondBlock,URF,FU,U r M,RUF,UF,,U,U,U R,U oriented,6,,1,0,R
+URF-LU,U' R U R' U R U R',SecondBlock,URF,LU,U R,RUF,LU,,U,U,U R,U oriented,8,R U M' U' M U R',1,0,R
+URF-RU,U' R U' R' U R U R',SecondBlock,URF,RU,U R,RUF,RU,,U,U,U R,U oriented,8,,1,0,R
+URF-UB,r U2 M2 U' r',SecondBlock,URF,UB,U r M,RUF,UB,,U,U,U R,U flipped,5,,1,1,R
+URF-UF,r U r',SecondBlock,URF,UF,U r,RUF,UF,,U,U,U R,U flipped,3,,1,1,R
+URF-UL,U' M U M' r U r',SecondBlock,URF,UL,U r M,RUF,LU,,U,U,U R,U flipped,7,,1,1,R
+URF-UR,U M U' M' r U r',SecondBlock,URF,UR,U r M,RUF,RU,,U,U,U R,U flipped,7,,1,1,R
+URF-RF,U R U R' U2 R U R',SecondBlock,URF,RF,U R,RUF,RF,,U,E,U R,E oriented,8,R U' M' U M U R',1,0,R
+URF-FR,r U' M2 U' M' U' r',SecondBlock,URF,FR,U r M,RUF,RF,,U,E,U R,E flipped,7,,1,1,R
+RFU-BU,U2 M U' r U' r',SecondBlock,RFU,BU,U r M,RUF,UB,,U,U,U F,U oriented,6,,2,0,F
+RFU-FU,M U r U' r',SecondBlock,RFU,FU,U r M,RUF,UF,,U,U,U F,U oriented,5,,2,0,F
+RFU-LU,U' M U2 r U' r',SecondBlock,RFU,LU,U r M,RUF,LU,,U,U,U F,U oriented,6,,2,0,F
+RFU-RU,U R U' R',SecondBlock,RFU,RU,U R,RUF,RU,,U,U,U F,U oriented,4,,2,0,F
+RFU-UB,M2 U r U' r',SecondBlock,RFU,UB,U r M,RUF,UB,,U,U,U F,U flipped,5,,2,1,F
+RFU-UF,U2 M2 U' r U' r',SecondBlock,RFU,UF,U r M,RUF,UF,,U,U,U F,U flipped,6,,2,1,F
+RFU-UL,U M R U' R',SecondBlock,RFU,UL,U R M,RUF,LU,,U,U,U F,U flipped,5,,2,1,F
+RFU-UR,U' M2 U2 r U' r',SecondBlock,RFU,UR,U r M,RUF,RU,,U,U,U F,U flipped,6,,2,1,F
+RFU-RF,U r U r' U' r U' r',SecondBlock,RFU,RF,U r,RUF,RF,,U,E,U F,E oriented,8,,2,0,F
+RFU-FR,U2 R U M' U R',SecondBlock,RFU,FR,U R M,RUF,RF,,U,E,U F,E flipped,6,,2,1,F
+FRD-RU,R U R' U' R U R',SecondBlock,FRD,RU,U R,RDF,RU,,D,U,D R,U oriented,7,,2,0,R
+FRD-UF,R U R' U' r U r',SecondBlock,FRD,UF,U R r,RDF,UF,,D,U,D R,U flipped,7,,2,1,R
+FRD-RF,r U r' U' R U2 M' U' R',SecondBlock,FRD,RF,U R r M,RDF,RF,,D,E,D R,E oriented,9,R U2 R U R' U R U2 R2,2,0,R
+FRD-FR,r U r' U' M' r U r' ,SecondBlock,FRD,FR,U r M,RDF,RF,,D,E,D R,E flipped,8,,2,1,R
+DFR-RU,R U' R' U R U' R',SecondBlock,DFR,RU,U R,RDF,RU,,D,U,D F,U oriented,7,,1,0,F
+DFR-UF,M' U R U' R' U R U' R',SecondBlock,DFR,UF,U R M,RDF,UF,,D,U,D F,U flipped,9,,1,1,F
+DFR-RF,R U' R' U2 M U' r U' r',SecondBlock,DFR,RF,U R r M,RDF,RF,,D,E,D F,E oriented,9,,1,0,F
+DFR-FR,R U' R' M2 U r U' r' ,SecondBlock,DFR,FR,U R r M,RDF,RF,,D,E,D F,E flipped,8,,1,1,F
+RDF-RU,U' r U' M U r',SecondBlock,RDF,RU,U r M,RDF,RU,,D,U,D D,U oriented,7,,0,0,D
+RDF-UF,U R U' M' U R',SecondBlock,RDF,UF,U R M,RDF,UF,,D,U,D D,U flipped,6,,0,1,D
+RDF-RF,,SecondBlock,RDF,RF,,RDF,RF,,D,E,D D,E oriented,0,,0,0,D
+RDF-FR,r U’ M2 U2 M’ U’ r’,SecondBlock,RDF,FR,U r M,RDF,RF,,D,E,D D,E flipped,7,,0,1,D
