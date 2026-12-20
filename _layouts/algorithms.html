@@ -9,6 +9,7 @@ layout: default
 
 <article>
   <h4>view</h4>
+  <label for="viewSelector">view</label>
   <select id="viewSelector">
     <option value="normal">normal</option>
     <option value="compact">compact</option>
@@ -18,6 +19,11 @@ layout: default
 
 <article>
   <h4>filter</h4>
+
+  <label for="algSearch">search</label>
+  <input id="algSearch" type="search" placeholder="name or alg">
+  <output id="resultCount" aria-live="polite"></output>
+  <button type="button" id="clearFiltersBtn">clear all</button>
   {% for filter in page.filters %}
   <details
     class="filter-group"
@@ -40,6 +46,9 @@ layout: default
   {% endfor %}
   <button class="sort-btn" data-sort-key="random" id="resetTwistyBtn">
     randomize
+  </button>
+  <button type="button" id="resetCameraBtn">
+    reset camera
   </button>
 </article>
 
