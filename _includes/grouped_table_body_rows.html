@@ -2,10 +2,13 @@
 {%- assign config = include.config -%}
 {%- assign path = include.path -%}
 {%- if fields.size == 0 -%}
+  {%- assign row_values = path | remove_first: "|" | split: "|" -%}
 <tr>
-  {%- for value in path -%}
-  <td>{{ value }}</td>
-  {%- endfor -%}
+  {%- if path != "" -%}
+    {%- for value in row_values -%}
+    <td>{{ value }}</td>
+    {%- endfor -%}
+  {%- endif -%}
   {%- include grouped_table_cells.html rows=include.rows fields=config.column_groups row_path=path config=config -%}
 </tr>
 {%- else -%}
@@ -17,8 +20,7 @@
   {%- assign sorted = sorted_values | strip | split: "|" -%}
   {%- for value in sorted -%}
     {%- assign subset = include.rows | where: field, value -%}
-    {%- assign value_array = "" | split: "|" | push: value -%}
-    {%- assign child_path = path | concat: value_array -%}
+    {%- assign child_path = path | append: "|" | append: value -%}
     {%- include grouped_table_body_rows.html rows=subset fields=remaining_fields path=child_path config=config -%}
   {%- endfor -%}
 {%- endif -%}

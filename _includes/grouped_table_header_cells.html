@@ -1,6 +1,6 @@
 {%- assign fields = include.fields -%}
 {%- assign config = include.config -%}
-{%- assign path = include.path -%}
+{%- assign label = include.label -%}
 {%- if fields.size > 0 -%}
   {%- assign field = fields[0] -%}
   {%- assign values = include.rows | map: field | uniq -%}
@@ -8,14 +8,13 @@
   {%- assign sorted = sorted_values | strip | split: "|" -%}
   {%- for value in sorted -%}
     {%- assign subset = include.rows | where: field, value -%}
-    {%- assign value_array = "" | split: "|" | push: value -%}
-    {%- assign child_path = path | concat: value_array -%}
+    {%- assign child_label = label | append: " / " | append: value -%}
     {%- if fields.size == 1 -%}
-    <th>{{ child_path | join: " / " }}</th>
+    <th>{{ child_label | remove_first: " / " }}</th>
     {%- else -%}
       {%- assign remaining_size = fields.size | minus: 1 -%}
       {%- assign remaining_fields = fields | slice: 1, remaining_size -%}
-      {%- include grouped_table_header_cells.html rows=subset fields=remaining_fields path=child_path config=config -%}
+      {%- include grouped_table_header_cells.html rows=subset fields=remaining_fields label=child_label config=config -%}
     {%- endif -%}
   {%- endfor -%}
 {%- endif -%}

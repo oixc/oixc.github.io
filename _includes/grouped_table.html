@@ -10,11 +10,11 @@
   {%- if column_fields.size > 0 -%}
   <thead>
     <tr>
-      {%- include grouped_table_header_cells.html rows=rows fields=column_fields path=empty_array config=config -%}
+      {%- include grouped_table_header_cells.html rows=rows fields=column_fields label="" config=config -%}
     </tr>
   </thead>
   {%- endif -%}
   <tbody>
-    {%- include grouped_table_body_rows.html rows=rows fields=row_fields path=empty_array config=config -%}
+    {%- include grouped_table_body_rows.html rows=rows fields=row_fields path="" config=config -%}
   </tbody>
 </table>
