@@ -1,36 +1,36 @@
-{%- assign values = include.values -%}
-{%- assign sort_keys = include.sort_keys -%}
-{%- assign order = nil -%}
-{%- if sort_keys -%}{%- assign order = sort_keys[include.key] -%}{%- endif -%}
-{%- if order == "asc" -%}
-  {%- assign sorted = values | sort_natural -%}
-  {%- for value in sorted -%}{%- unless forloop.first -%}|{%- endunless -%}{{ value }}{%- endfor -%}
-{%- elsif order == "desc" -%}
-  {%- assign sorted = values | sort_natural | reverse -%}
-  {%- for value in sorted -%}{%- unless forloop.first -%}|{%- endunless -%}{{ value }}{%- endfor -%}
+{%- assign gts_values = include.values -%}
+{%- assign gts_sort_keys = include.sort_keys -%}
+{%- assign gts_order = nil -%}
+{%- if gts_sort_keys -%}{%- assign gts_order = gts_sort_keys[include.key] -%}{%- endif -%}
+{%- if gts_order == "asc" -%}
+  {%- assign gts_sorted = gts_values | sort_natural -%}
+  {%- for gts_value in gts_sorted -%}{%- unless forloop.first -%}|{%- endunless -%}{{ gts_value }}{%- endfor -%}
+{%- elsif gts_order == "desc" -%}
+  {%- assign gts_sorted = gts_values | sort_natural | reverse -%}
+  {%- for gts_value in gts_sorted -%}{%- unless forloop.first -%}|{%- endunless -%}{{ gts_value }}{%- endfor -%}
 {%- else -%}
-  {%- assign output = "" -%}
-  {%- assign first = true -%}
-  {%- if order -%}
-    {%- for value in order -%}
-      {%- if values contains value -%}
-        {%- unless first -%}{%- assign output = output | append: "|" -%}{%- endunless -%}
-        {%- assign output = output | append: value -%}
-        {%- assign first = false -%}
+  {%- assign gts_output = "" -%}
+  {%- assign gts_first = true -%}
+  {%- if gts_order -%}
+    {%- for gts_value in gts_order -%}
+      {%- if gts_values contains gts_value -%}
+        {%- unless gts_first -%}{%- assign gts_output = gts_output | append: "|" -%}{%- endunless -%}
+        {%- assign gts_output = gts_output | append: gts_value -%}
+        {%- assign gts_first = false -%}
       {%- endif -%}
     {%- endfor -%}
   {%- endif -%}
-  {%- assign remaining = values | sort_natural -%}
-  {%- for value in remaining -%}
-    {%- assign listed = false -%}
-    {%- if order -%}
-      {%- if order contains value -%}{%- assign listed = true -%}{%- endif -%}
+  {%- assign gts_remaining = gts_values | sort_natural -%}
+  {%- for gts_value in gts_remaining -%}
+    {%- assign gts_listed = false -%}
+    {%- if gts_order -%}
+      {%- if gts_order contains gts_value -%}{%- assign gts_listed = true -%}{%- endif -%}
     {%- endif -%}
-    {%- unless listed -%}
-      {%- unless first -%}{%- assign output = output | append: "|" -%}{%- endunless -%}
-      {%- assign output = output | append: value -%}
-      {%- assign first = false -%}
+    {%- unless gts_listed -%}
+      {%- unless gts_first -%}{%- assign gts_output = gts_output | append: "|" -%}{%- endunless -%}
+      {%- assign gts_output = gts_output | append: gts_value -%}
+      {%- assign gts_first = false -%}
     {%- endunless -%}
   {%- endfor -%}
-  {{- output -}}
+  {{- gts_output -}}
 {%- endif -%}

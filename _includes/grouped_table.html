@@ -1,20 +1,60 @@
-{%- assign config = include.config -%}
-{%- assign rows = site.data[config.dataset] -%}
-{%- assign empty_array = "" | split: "|" -%}
-{%- unless rows -%}{%- assign rows = empty_array -%}{%- endunless -%}
-{%- assign row_fields = config.row_groups -%}
-{%- assign column_fields = config.column_groups -%}
-{%- unless row_fields -%}{%- assign row_fields = empty_array -%}{%- endunless -%}
-{%- unless column_fields -%}{%- assign column_fields = empty_array -%}{%- endunless -%}
+{%- assign gt_config = include.config -%}
+{%- assign gt_rows = site.data[gt_config.dataset] -%}
+{%- assign gt_empty_array = "" | split: "|" -%}
+{%- unless gt_rows -%}{%- assign gt_rows = gt_empty_array -%}{%- endunless -%}
+{%- assign gt_row0 = gt_config.row_groups[0] -%}
+{%- assign gt_row1 = gt_config.row_groups[1] -%}
+{%- assign gt_col = gt_config.column_groups[0] -%}
+{%- unless gt_row0 -%}{%- assign gt_row0 = "" -%}{%- endunless -%}
+{%- unless gt_row1 -%}{%- assign gt_row1 = "" -%}{%- endunless -%}
+{%- unless gt_col -%}{%- assign gt_col = "" -%}{%- endunless -%}
+{%- assign gt_column_raw = gt_rows | map: gt_col | uniq -%}
+{%- capture gt_sorted_columns -%}{%- include grouped_table_values.html values=gt_column_raw key=gt_col sort_keys=gt_config.sort_keys -%}{%- endcapture -%}
+{%- assign gt_columns = gt_sorted_columns | strip | split: "|" -%}
 <table>
-  {%- if column_fields.size > 0 -%}
+  {%- if gt_col != "" -%}
   <thead>
     <tr>
-      {%- include grouped_table_header_cells.html rows=rows fields=column_fields label="" config=config -%}
+      {%- for gt_column in gt_columns -%}
+      <th>{{ gt_column }}</th>
+      {%- endfor -%}
     </tr>
   </thead>
   {%- endif -%}
   <tbody>
-    {%- include grouped_table_body_rows.html rows=rows fields=row_fields path="" config=config -%}
+    {%- if gt_row0 != "" and gt_row1 != "" -%}
+      {%- assign gt_corner_raw = gt_rows | map: gt_row0 | uniq -%}
+      {%- capture gt_sorted_corners -%}{%- include grouped_table_values.html values=gt_corner_raw key=gt_row0 sort_keys=gt_config.sort_keys -%}{%- endcapture -%}
+      {%- assign gt_corners = gt_sorted_corners | strip | split: "|" -%}
+      {%- for gt_corner in gt_corners -%}
+        {%- assign gt_corner_rows = gt_rows | where: gt_row0, gt_corner -%}
+        {%- assign gt_slot_raw = gt_corner_rows | map: gt_row1 | uniq -%}
+        {%- capture gt_sorted_slots -%}{%- include grouped_table_values.html values=gt_slot_raw key=gt_row1 sort_keys=gt_config.sort_keys -%}{%- endcapture -%}
+        {%- assign gt_slots = gt_sorted_slots | strip | split: "|" -%}
+        {%- for gt_slot in gt_slots -%}
+          {%- assign gt_slot_rows = gt_corner_rows | where: gt_row1, gt_slot -%}
+    <tr>
+      <td>{{ gt_corner }}</td>
+      <td>{{ gt_slot }}</td>
+      {%- for gt_column in gt_columns -%}
+        {%- assign gt_cell_rows = gt_slot_rows | where: gt_col, gt_column -%}
+        {%- assign gt_content = "" -%}
+        {%- assign gt_has_content = false -%}
+        {%- for gt_match in gt_cell_rows -%}
+          {%- for gt_field in gt_config.cell_fields -%}
+            {%- assign gt_value = gt_match[gt_field] -%}
+            {%- if gt_value and gt_value != "" -%}
+              {%- if gt_has_content -%}{%- assign gt_content = gt_content | append: "<br>" -%}{%- endif -%}
+              {%- assign gt_content = gt_content | append: gt_value -%}
+              {%- assign gt_has_content = true -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+      <td>{{ gt_content }}</td>
+      {%- endfor -%}
+    </tr>
+        {%- endfor -%}
+      {%- endfor -%}
+    {%- endif -%}
   </tbody>
 </table>
