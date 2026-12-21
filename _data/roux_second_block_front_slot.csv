@@ -25,7 +25,7 @@ RFU-LU,U' M U2 r U' r',SecondBlock,RFU,LU,U r M,RUF,LU,,U,U,U F,U oriented,6,,2,
 RFU-RU,U R U' R',SecondBlock,RFU,RU,U R,RUF,RU,,U,U,U F,U oriented,4,,2,0,F
 RFU-UB,M2 U r U' r',SecondBlock,RFU,UB,U r M,RUF,UB,,U,U,U F,U flipped,5,,2,1,F
 RFU-UF,U2 M2 U' r U' r',SecondBlock,RFU,UF,U r M,RUF,UF,,U,U,U F,U flipped,6,,2,1,F
-RFU-UL,U M R U' R',SecondBlock,RFU,UL,U R M,RUF,LU,,U,U,U F,U flipped,5,,2,1,F
+RFU-UL,U M2 r U' r',SecondBlock,RFU,UL,U R M,RUF,LU,,U,U,U F,U flipped,5,,2,1,F
 RFU-UR,U' M2 U2 r U' r',SecondBlock,RFU,UR,U r M,RUF,RU,,U,U,U F,U flipped,6,,2,1,F
 RFU-RF,U r U r' U' r U' r',SecondBlock,RFU,RF,U r,RUF,RF,,U,E,U F,E oriented,8,,2,0,F
 RFU-FR,U2 R U M' U R',SecondBlock,RFU,FR,U R M,RUF,RF,,U,E,U F,E flipped,6,,2,1,F
