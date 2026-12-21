@@ -1,12 +1,12 @@
 {%- assign config = include.config -%}
 {%- assign fields = include.fields -%}
-{%- assign row_values = include.row_values -%}
+{%- assign row_path = include.row_path -%}
 {%- assign row_fields = config.row_groups -%}
 {%- assign matches = include.rows -%}
 {%- if fields.size == 0 -%}
   {%- for field in row_fields -%}
     {%- assign index = forloop.index0 -%}
-    {%- assign value = row_values[index] -%}
+    {%- assign value = row_path[index] -%}
     {%- unless value == nil -%}{%- assign matches = matches | where: field, value -%}{%- endunless -%}
   {%- endfor -%}
   {%- assign cell_fields = config.cell_fields -%}
@@ -32,6 +32,6 @@
   {%- assign sorted = sorted_values | strip | split: "|" -%}
   {%- for value in sorted -%}
     {%- assign subset = include.rows | where: field, value -%}
-    {%- include grouped_table_cells.html rows=subset fields=remaining_fields config=config row_values=row_values -%}
+    {%- include grouped_table_cells.html rows=subset fields=remaining_fields row_path=row_path config=config -%}
   {%- endfor -%}
 {%- endif -%}

@@ -6,19 +6,15 @@
 {%- assign column_fields = config.column_groups -%}
 {%- unless row_fields -%}{%- assign row_fields = empty_array -%}{%- endunless -%}
 {%- unless column_fields -%}{%- assign column_fields = empty_array -%}{%- endunless -%}
-{%- assign column_levels = column_fields.size -%}
-{%- assign last_column_level = column_levels | minus: 1 -%}
 <table>
-  {%- if column_levels > 0 -%}
+  {%- if column_fields.size > 0 -%}
   <thead>
-    {%- for level in (0..last_column_level) -%}
     <tr>
-      {%- include grouped_table_header_cells.html rows=rows fields=column_fields level=level config=config -%}
+      {%- include grouped_table_header_cells.html rows=rows fields=column_fields path=empty_array config=config -%}
     </tr>
-    {%- endfor -%}
   </thead>
   {%- endif -%}
   <tbody>
-    {%- include grouped_table_body_rows.html rows=rows fields=row_fields values=empty_array spans=empty_array firsts=empty_array config=config -%}
+    {%- include grouped_table_body_rows.html rows=rows fields=row_fields path=empty_array config=config -%}
   </tbody>
 </table>
