@@ -1,0 +1,36 @@
+{%- assign values = include.values -%}
+{%- assign sort_keys = include.sort_keys -%}
+{%- assign order = nil -%}
+{%- if sort_keys -%}{%- assign order = sort_keys[include.key] -%}{%- endif -%}
+{%- if order == "asc" -%}
+  {%- assign sorted = values | sort_natural -%}
+  {%- for value in sorted -%}{%- unless forloop.first -%}|{%- endunless -%}{{ value }}{%- endfor -%}
+{%- elsif order == "desc" -%}
+  {%- assign sorted = values | sort_natural | reverse -%}
+  {%- for value in sorted -%}{%- unless forloop.first -%}|{%- endunless -%}{{ value }}{%- endfor -%}
+{%- else -%}
+  {%- assign output = "" -%}
+  {%- assign first = true -%}
+  {%- if order -%}
+    {%- for value in order -%}
+      {%- if values contains value -%}
+        {%- unless first -%}{%- assign output = output | append: "|" -%}{%- endunless -%}
+        {%- assign output = output | append: value -%}
+        {%- assign first = false -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- assign remaining = values | sort_natural -%}
+  {%- for value in remaining -%}
+    {%- assign listed = false -%}
+    {%- if order -%}
+      {%- if order contains value -%}{%- assign listed = true -%}{%- endif -%}
+    {%- endif -%}
+    {%- unless listed -%}
+      {%- unless first -%}{%- assign output = output | append: "|" -%}{%- endunless -%}
+      {%- assign output = output | append: value -%}
+      {%- assign first = false -%}
+    {%- endunless -%}
+  {%- endfor -%}
+  {{- output -}}
+{%- endif -%}

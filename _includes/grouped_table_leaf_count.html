@@ -1,0 +1,27 @@
+{%- assign fields = include.fields -%}
+{%- assign rows = include.rows -%}
+{%- assign config = include.config -%}
+{%- assign total = 0 -%}
+{%- if rows.size > 0 -%}
+  {%- if fields.size == 0 -%}
+    {%- assign total = 1 -%}
+  {%- else -%}
+    {%- assign field = fields[0] -%}
+    {%- assign remaining_size = fields.size | minus: 1 -%}
+    {%- assign remaining_fields = fields | slice: 1, remaining_size -%}
+    {%- assign values = rows | map: field | uniq -%}
+    {%- capture sorted_values -%}{%- include grouped_table_values.html values=values key=field sort_keys=config.sort_keys -%}{%- endcapture -%}
+    {%- assign sorted = sorted_values | strip | split: "|" -%}
+    {%- for value in sorted -%}
+      {%- assign subset = rows | where: field, value -%}
+      {%- if remaining_fields.size == 0 -%}
+        {%- assign count = 1 -%}
+      {%- else -%}
+        {%- capture count_output -%}{%- include grouped_table_leaf_count.html rows=subset fields=remaining_fields config=config -%}{%- endcapture -%}
+        {%- assign count = count_output | strip | plus: 0 -%}
+      {%- endif -%}
+      {%- assign total = total | plus: count -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endif -%}
+{{- total -}}

@@ -1,0 +1,40 @@
+{%- assign fields = include.fields -%}
+{%- assign config = include.config -%}
+{%- assign values_path = include.values -%}
+{%- assign spans_path = include.spans -%}
+{%- assign firsts_path = include.firsts -%}
+{%- if fields.size == 0 -%}
+<tr>
+  {%- for value in values_path -%}
+    {%- assign is_first = firsts_path[forloop.index0] -%}
+    {%- if is_first == true -%}
+    <td rowspan="{{ spans_path[forloop.index0] }}">{{ value }}</td>
+    {%- endif -%}
+  {%- endfor -%}
+  {%- include grouped_table_cells.html rows=include.rows fields=config.column_groups config=config row_values=values_path -%}
+</tr>
+{%- else -%}
+  {%- assign field = fields[0] -%}
+  {%- assign remaining_size = fields.size | minus: 1 -%}
+  {%- assign remaining_fields = fields | slice: 1, remaining_size -%}
+  {%- assign values = include.rows | map: field | uniq -%}
+  {%- capture sorted_values -%}{%- include grouped_table_values.html values=values key=field sort_keys=config.sort_keys -%}{%- endcapture -%}
+  {%- assign sorted = sorted_values | strip | split: "|" -%}
+  {%- for value in sorted -%}
+    {%- assign subset = include.rows | where: field, value -%}
+    {%- capture span_output -%}{%- include grouped_table_leaf_count.html rows=subset fields=remaining_fields config=config -%}{%- endcapture -%}
+    {%- assign span = span_output | strip | plus: 0 -%}
+    {%- assign child_first = false -%}
+    {%- if remaining_fields.size == 0 -%}
+      {%- assign child_first = true -%}
+    {%- elsif values_path.size == 0 -%}
+      {%- assign child_first = true -%}
+    {%- elsif forloop.first -%}
+      {%- assign child_first = true -%}
+    {%- endif -%}
+    {%- assign child_values = values_path | push: value -%}
+    {%- assign child_spans = spans_path | push: span -%}
+    {%- assign child_firsts = firsts_path | push: child_first -%}
+    {%- include grouped_table_body_rows.html rows=subset fields=remaining_fields values=child_values spans=child_spans firsts=child_firsts config=config -%}
+  {%- endfor -%}
+{%- endif -%}

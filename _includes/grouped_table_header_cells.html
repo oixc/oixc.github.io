@@ -1,0 +1,17 @@
+{%- assign fields = include.fields -%}
+{%- assign config = include.config -%}
+{%- assign level = include.level -%}
+{%- if level < fields.size -%}
+  {%- assign field = fields[level] -%}
+  {%- assign values = include.rows | map: field | uniq -%}
+  {%- capture sorted_values -%}{%- include grouped_table_values.html values=values key=field sort_keys=config.sort_keys -%}{%- endcapture -%}
+  {%- assign sorted = sorted_values | strip | split: "|" -%}
+  {%- assign next_level = level | plus: 1 -%}
+  {%- assign remaining_size = fields.size | minus: next_level -%}
+  {%- assign remaining_fields = fields | slice: next_level, remaining_size -%}
+  {%- for value in sorted -%}
+    {%- assign subset = include.rows | where: field, value -%}
+    {%- capture span_output -%}{%- include grouped_table_leaf_count.html rows=subset fields=remaining_fields config=config -%}{%- endcapture -%}
+    <th colspan="{{ span_output | strip }}">{{ value }}</th>
+  {%- endfor -%}
+{%- endif -%}
